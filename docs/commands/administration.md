@@ -26,7 +26,7 @@ Check or set the login queue priority for a player. Priority ranges from 0 (lowe
 
 ## `/thinentities`
 
-Force entity thinning to run immediately, removing excess animals and monsters in overcrowded chunks. Normally triggered automatically by `MonitorPerformanceTask`.
+Force entity thinning to run immediately. This also removes animals in unlit areas, see [what is removed](../README.md#thinovercrowdedanimalsandmonsters). Normally triggered automatically by `MonitorPerformanceTask`.
 
 | Field | Value |
 |---|---|
