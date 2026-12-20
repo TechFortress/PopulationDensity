@@ -159,20 +159,14 @@ public class ScanRegionTask extends AbstractScanRegionTask
                         // this means they have high chance of being visible and accessible to the players
                         if (!isUncoveredBlock(chunkSnapshot, x, y, z, minY, maxHeight)) continue;
 
+                        if (NaturalBlocks.LOGS.contains(material))
+                        {
+                            woodCount++;
+                            continue;
+                        }
+
                         switch (material)
                         {
-                            case OAK_LOG:
-                            case SPRUCE_LOG:
-                            case BIRCH_LOG:
-                            case JUNGLE_LOG:
-                            case ACACIA_LOG:
-                            case DARK_OAK_LOG:
-                            case CHERRY_LOG:
-                            case MANGROVE_LOG:
-                            {
-                                woodCount++;
-                                break;
-                            }
                             case COAL_ORE:
                             case DEEPSLATE_COAL_ORE:
                             {

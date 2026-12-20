@@ -143,6 +143,12 @@ public class ScanRegionTaskAdvanced extends AbstractScanRegionTask
 
             if (!Not_Placed_By_Player_Material.contains(material))
             {
+                if (NaturalBlocks.LOGS.contains(material))
+                {
+                    woodCount++;
+                    continue;
+                }
+
                 switch (material)
                 {
                     // Check if it's a pass-through-able block
@@ -211,20 +217,6 @@ public class ScanRegionTaskAdvanced extends AbstractScanRegionTask
                             //ignore any adjacent blocks which are outside the snapshots
                             catch (ArrayIndexOutOfBoundsException e) {}
                         }
-                        break;
-                    }
-    
-                    // Check if it's a log
-                    case OAK_LOG:
-                    case SPRUCE_LOG:
-                    case BIRCH_LOG:
-                    case JUNGLE_LOG:
-                    case ACACIA_LOG:
-                    case DARK_OAK_LOG:
-                    case CHERRY_LOG:
-                    case MANGROVE_LOG:
-                    {
-                        woodCount++;
                         break;
                     }
     

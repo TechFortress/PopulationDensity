@@ -2,7 +2,7 @@ name: PopulationDensity
 main: me.ryanhamshire.PopulationDensity.PopulationDensity
 softdepend: [Multiverse-Core, My Worlds, Transporter, MystCraft]
 version: '${project.version}-${git.commit.id.abbrev}'
-api-version: '1.20.6'
+api-version: '26.3'
 commands:
    visit:
       description: Teleports the player to a specified region.

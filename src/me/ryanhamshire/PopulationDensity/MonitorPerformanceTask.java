@@ -27,6 +27,8 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.entity.Animals;
+import org.bukkit.entity.Boat;
+import org.bukkit.entity.ChestBoat;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -166,6 +168,7 @@ public class MonitorPerformanceTask implements Runnable
 
                 Entity[] entities = chunk.getEntities();
                 int monsterCount = 0;
+                int boatCount = 0;
                 boolean removedAnimalThisPass = false;
                 for (Entity entity : entities)
                 {
@@ -219,9 +222,9 @@ public class MonitorPerformanceTask implements Runnable
                             entity.remove();
                             totalRemoved++;
                         }
-                    } else if (type == EntityType.BOAT)
+                    } else if (entity instanceof Boat && !(entity instanceof ChestBoat) && entity.getPassengers().isEmpty()) //keep boats in use and chest boats, which may hold items
                     {
-                        if (count > 5)
+                        if (++boatCount > 5)
                         {
                             entity.remove();
                             totalRemoved++;
