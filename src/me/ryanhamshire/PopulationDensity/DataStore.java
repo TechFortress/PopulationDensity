@@ -54,9 +54,11 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class DataStore implements TabCompleter
@@ -70,6 +72,21 @@ public class DataStore implements TabCompleter
     private final static String regionDataFolderPath = dataLayerFolderPath + File.separator + "RegionData";
     public final static String configFilePath = dataLayerFolderPath + File.separator + "config.yml";
     final static String messagesFilePath = dataLayerFolderPath + File.separator + "messages.yml";
+
+    //blocks a new region post sinks through to reach the ground (signs are checked by tag)
+    private static final Set<Material> postFallsThrough = new HashSet<>(Arrays.asList(
+            Material.AIR,
+            Material.SNOW,
+            Material.VINE,
+            Material.CREAKING_HEART
+    ));
+
+    static
+    {
+        postFallsThrough.addAll(NaturalBlocks.LOGS);
+        postFallsThrough.addAll(NaturalBlocks.LEAVES);
+        postFallsThrough.addAll(NaturalBlocks.PLANTS);
+    }
 
     //in-memory cache for messages
     private String[] messages;
@@ -511,29 +528,7 @@ public class DataStore implements TabCompleter
         {
             blockType = PopulationDensity.ManagedWorld.getBlockAt(x, --y, z).getType();
         }
-        while (y > 0 && (blockType == Material.AIR ||
-                blockType == Material.OAK_LEAVES ||
-                blockType == Material.SPRUCE_LEAVES ||
-                blockType == Material.BIRCH_LEAVES ||
-                blockType == Material.JUNGLE_LEAVES ||
-                blockType == Material.ACACIA_LEAVES ||
-                blockType == Material.DARK_OAK_LEAVES ||
-                blockType == Material.CHERRY_LEAVES ||
-                blockType == Material.MANGROVE_LEAVES ||
-                blockType == Material.SHORT_GRASS ||
-                blockType == Material.TALL_GRASS ||
-                blockType == Material.OAK_LOG ||
-                blockType == Material.SPRUCE_LOG ||
-                blockType == Material.BIRCH_LOG ||
-                blockType == Material.JUNGLE_LOG ||
-                blockType == Material.ACACIA_LOG ||
-                blockType == Material.DARK_OAK_LOG ||
-                blockType == Material.CHERRY_LOG ||
-                blockType == Material.MANGROVE_LOG ||
-                blockType == Material.SNOW ||
-                blockType == Material.VINE ||
-                Tag.SIGNS.isTagged(blockType)
-        ));
+        while (y > 0 && (postFallsThrough.contains(blockType) || Tag.SIGNS.isTagged(blockType)));
 
         if (blockType == Material.BEDROCK)
         {

@@ -75,7 +75,7 @@ public class EntityEventHandler implements Listener
 
             allowedSpawnBlocks.put(Environment.NETHER, new HashSet<>(Arrays.asList(
                     Material.NETHERRACK,
-                    Material.NETHER_BRICK)));
+                    Material.NETHER_BRICKS)));
 
             allowedSpawnBlocks.put(Environment.THE_END, new HashSet<>(Arrays.asList(
                     Material.END_STONE,
@@ -105,7 +105,7 @@ public class EntityEventHandler implements Listener
         //NOTE!  Why not distance?  Because distance squared is cheaper and will be good enough for this.
     }
 
-    private Set<Material> saplings = new HashSet<>(Arrays.asList(
+    private final Set<Material> saplings = new HashSet<>(Arrays.asList(
             Material.OAK_SAPLING,
             Material.SPRUCE_SAPLING,
             Material.BIRCH_SAPLING,
@@ -113,18 +113,21 @@ public class EntityEventHandler implements Listener
             Material.ACACIA_SAPLING,
             Material.DARK_OAK_SAPLING,
             Material.CHERRY_SAPLING,
-            Material.MANGROVE_PROPAGULE
+            Material.MANGROVE_PROPAGULE,
+            Material.PALE_OAK_SAPLING,
+            Material.POPLAR_SAPLING
     ));
 
-    private Set<Material> logs = new HashSet<>(Arrays.asList(
-            Material.OAK_LOG,
-            Material.SPRUCE_LOG,
-            Material.BIRCH_LOG,
-            Material.JUNGLE_LOG,
-            Material.ACACIA_LOG,
-            Material.DARK_OAK_LOG,
-            Material.CHERRY_LOG,
-            Material.MANGROVE_LOG
+    //ground cover a despawning sapling may replace
+    private final Set<Material> replaceableGround = new HashSet<>(Arrays.asList(
+            Material.AIR,
+            Material.SHORT_GRASS,
+            Material.SNOW,
+            Material.LEAF_LITTER,
+            Material.FERN,
+            Material.PINK_PETALS,
+            Material.WILDFLOWERS,
+            Material.SHORT_DRY_GRASS
     ));
 
     //when an item despawns
@@ -149,8 +152,7 @@ public class EntityEventHandler implements Listener
 
         //only replace these blocks with saplings
         Block block = entity.getLocation().getBlock();
-        if (block.getType() != Material.AIR && block.getType() != Material.SHORT_GRASS && block.getType() != Material.SNOW)
-            return;
+        if (!replaceableGround.contains(block.getType())) return;
 
         //don't plant saplings next to other saplings or logs
         Block[] neighbors = new Block[]{
@@ -165,7 +167,7 @@ public class EntityEventHandler implements Listener
 
         for (Block neighbor : neighbors)
         {
-            if (saplings.contains(neighbor.getType()) || logs.contains(neighbor.getType())) return;
+            if (saplings.contains(neighbor.getType()) || NaturalBlocks.LOGS.contains(neighbor.getType())) return;
         }
 
         //only plant trees in grass or dirt

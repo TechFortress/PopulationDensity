@@ -1068,7 +1068,7 @@ public class PopulationDensity extends JavaPlugin
             if (args.length == 0)
                 return false;
 
-            String name = PopulationDensity.join(args, 1);
+            String name = PopulationDensity.join(args, 0);
             RegionCoordinates targetRegion = this.dataStore.getRegionCoordinates(name);
             if (targetRegion == null)
             {

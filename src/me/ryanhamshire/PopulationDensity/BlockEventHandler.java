@@ -46,48 +46,18 @@ import org.bukkit.event.player.PlayerBucketEmptyEvent;
 public class BlockEventHandler implements Listener
 {
     private static Set<Material> alwaysBreakableMaterials = new HashSet<>(Arrays.asList(
-            Material.TALL_GRASS,
-            Material.ROSE_BUSH,
-            Material.LILAC,
-            Material.LARGE_FERN,
-            Material.PEONY,
-            Material.SHORT_GRASS,
-            Material.FERN,
-            Material.DEAD_BUSH,
-            Material.OAK_LOG,
-            Material.SPRUCE_LOG,
-            Material.BIRCH_LOG,
-            Material.JUNGLE_LOG,
-            Material.ACACIA_LOG,
-            Material.DARK_OAK_LOG,
-            Material.CHERRY_LOG,
-            Material.MANGROVE_LOG,
-            Material.OAK_LEAVES,
-            Material.SPRUCE_LEAVES,
-            Material.BIRCH_LEAVES,
-            Material.JUNGLE_LEAVES,
-            Material.ACACIA_LEAVES,
-            Material.DARK_OAK_LEAVES,
-            Material.CHERRY_LEAVES,
-            Material.MANGROVE_LEAVES,
-            Material.POPPY,
-            Material.DANDELION,
-            Material.BLUE_ORCHID,
-            Material.ALLIUM,
-            Material.AZURE_BLUET,
-            Material.RED_TULIP,
-            Material.ORANGE_TULIP,
-            Material.WHITE_TULIP,
-            Material.PINK_TULIP,
-            Material.OXEYE_DAISY,
             Material.SPORE_BLOSSOM,
-            Material.BROWN_MUSHROOM,
-            Material.RED_MUSHROOM,
-            Material.PINK_PETALS,
             Material.PITCHER_PLANT,
             Material.TORCHFLOWER,
             Material.SNOW_BLOCK
     ));
+
+    static
+    {
+        alwaysBreakableMaterials.addAll(NaturalBlocks.LOGS);
+        alwaysBreakableMaterials.addAll(NaturalBlocks.LEAVES);
+        alwaysBreakableMaterials.addAll(NaturalBlocks.PLANTS);
+    }
 
     private static Set<Material> beds = new HashSet<>(Arrays.asList(
             Material.WHITE_BED,
