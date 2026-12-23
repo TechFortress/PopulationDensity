@@ -8,4 +8,4 @@ Requires Spigot or Paper 26.3 or newer.
 
 - [Documentation](docs/README.md): setup, how it works, configuration and FAQ
 - [Commands and permissions](docs/commands/README.md)
-- [Project page and downloads](https://dev.bukkit.org/projects/population-density)
+- Project page and downloads: [Modrinth](https://modrinth.com/plugin/populationdensity), [BukkitDev](https://dev.bukkit.org/projects/population-density)
