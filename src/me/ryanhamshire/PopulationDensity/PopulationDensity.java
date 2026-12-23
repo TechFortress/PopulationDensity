@@ -212,7 +212,7 @@ public class PopulationDensity extends JavaPlugin
         if (this.reservedSlotsForAdmins < 0) this.reservedSlotsForAdmins = 0;
         this.queueMessage = config.getString("PopulationDensity.LoginQueueMessage", "%queuePosition% of %queueLength% in queue.  Reconnect within 3 minutes to keep your place.  :)");
         this.automaticallyScanRegions = config.getBoolean("PopulationDensity.AutomaticallyScanRegions", true);
-        this.advancedScanStrategy = config.getBoolean("PopulationDensity.AdvancedScanStrategy", false);
+        this.advancedScanStrategy = config.getBoolean("PopulationDensity.AdvancedScanStrategy", true);
         this.hoursBetweenScans = config.getInt("PopulationDensity.HoursBetweenScans", 6);
         this.buildRegionPosts = config.getBoolean("PopulationDensity.BuildRegionPosts", true);
         this.newestRegionRequiresPermission = config.getBoolean("PopulationDensity.NewestRegionRequiresPermission", false);
@@ -1413,11 +1413,11 @@ public class PopulationDensity extends JavaPlugin
                     AbstractScanRegionTask scanTask;
                     if (advancedScanStrategy) 
                     {
-                        AddLogEntry("You are using the advanced scan strategy. The simplified scan strategy is recommended on Minecraft 26.x and newer. To switch, set AdvancedScanStrategy to false in config.yml.");
+                        AddLogEntry("You are using the advanced scan strategy. Please consider switching to the simplified scan strategy if your server has limited hardware resources.");
                         scanTask = new ScanRegionTaskAdvanced(snapshots, openNewRegions);
                     } else 
                     {
-                        AddLogEntry("You are using the simplified scan strategy.");
+                        AddLogEntry("You are using the simplified scan strategy. Please consider switching to the advanced scan strategy if your server has sufficient hardware resources.");
                         scanTask = new ScanRegionTask(snapshots, openNewRegions);
                     }
                     scanTask.execute();

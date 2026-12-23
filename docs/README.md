@@ -122,7 +122,7 @@ The plugin scans the open region at startup and then every six hours by default.
 | **Ore:** ore exposed to air, on or near the surface | A resource score of at least 200 |
 | **Space:** exposed blocks that don't occur naturally | At most 40,000 player blocks |
 
-Ore that is fully enclosed in other blocks doesn't count. The default scan does count ore in sealed caves near the surface. The [advanced scan](#advancedscanstrategy) leaves those out.
+Ore that is fully enclosed, or only reachable by digging through solid rock, doesn't count. The [simple scan](#advancedscanstrategy) is less strict and also counts ore in sealed caves.
 
 All of these limits are [configurable](#scan-settings). To force a new region open, use `/addregion`. You should rarely need it.
 
@@ -196,7 +196,7 @@ Players normally have to stand next to a post, so they can't teleport away from 
 |---|---|---|
 | `AutomaticallyScanRegions` | `true` | Scan the open region at startup and at regular intervals |
 | `HoursBetweenScans` | `6` | Hours between automatic scans |
-| `AdvancedScanStrategy` | `false` | Use the advanced scan instead of the simple one |
+| `AdvancedScanStrategy` | `true` | Use the advanced scan instead of the simple one |
 | `MinimumWoodAvailableToPlaceNewPlayers` | `200` | Logs a region needs to stay open |
 | `MinimumResourceScoreToPlaceNewPlayers` | `200` | Ore score a region needs to stay open |
 | `DensityRatio` | `1.0` | How crowded a region may get before it closes |
@@ -215,8 +215,6 @@ Leave it at `1.0` until a region has closed because of crowding. Then visit that
 
 - **Simple scan (`false`):** counts every block that touches air. It puts less load on the server's CPU and memory.
 - **Advanced scan (`true`):** starts from the sky and follows the air, so it only counts blocks players can reach without digging. It's more precise, but needs more CPU and memory.
-
-**The simple scan is recommended on Minecraft 26.x and newer.** Servers that upgrade from an older plugin version keep the advanced scan until you change this to `false`.
 
 ### Player and login queue settings
 
